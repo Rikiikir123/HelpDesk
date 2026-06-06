@@ -18,6 +18,11 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  text-decoration: none;
+
+  padding: 1rem;     
+  margin-left: -1rem; 
+  border-radius: 8px;
 }
 .nav-icon {
   height: 36px;
@@ -30,7 +35,7 @@
 }
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 .nav-links a {
   text-decoration: none;
@@ -122,8 +127,6 @@
 .login-submit-btn:hover {
   background-color: #170ec4;
 }
-
-/*footer*/
 .login-footer {
   margin-top: 0.5rem;
   font-size: 0.95rem;

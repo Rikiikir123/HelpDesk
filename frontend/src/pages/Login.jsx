@@ -20,13 +20,12 @@ export default function Login() {
 
 
 
-  
+
   return (
     <div className="login-container">
       
       <Navbar/>
 
-      {/* Main Form Area */}
       <main className="login-main">
         <div className="login-header">
           <img src={logo} alt="HelpDesk Center Logo" className="login-large-logo" />
@@ -50,7 +49,7 @@ export default function Login() {
             <input
               type="password"
               id="password"
-              placeholder="*******************"
+              placeholder="••••••••••••••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
