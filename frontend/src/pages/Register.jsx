@@ -6,12 +6,38 @@ import Navbar from '../components/Navbar';
 import logo from '../assets/logo.svg';
 
 export default function Register() {
-  const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Registering user:', formData);
+    console.log('Registering user:', fullName, email);
+    try {
+      const response = await fetch('http://88.200.63.148:30177/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ fullName, email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert('Registration successful!');
+      } else {
+        alert(data.message || 'Registration failed');
+      }
+    }
+     catch (error) {
+      alert('Error connecting to server');
+      console.error(error);
+    }
   };
+
+
 
   return (
     <div className="register-container">
@@ -29,8 +55,8 @@ export default function Register() {
               type="text"
               id="name"
               placeholder="John Doe"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
               required
             />
           </div>
@@ -41,8 +67,8 @@ export default function Register() {
               type="email"
               id="email"
               placeholder="john@company.com"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
@@ -53,8 +79,8 @@ export default function Register() {
               type="password"
               id="password"
               placeholder="••••••••••••••••••••"
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>

@@ -2,10 +2,13 @@ const express = require('express')
 const cors = require('cors')
 const app = express()
 const port = 30177
+const authRoutes = require('./routes/auth')
 require('dotenv').config()
 
+
 app.use(cors())
-app.use(express.json())
+app.use(express.json()) 
+app.use('/api/auth', authRoutes)
 
 
 
@@ -13,8 +16,15 @@ app.get('/', (req, res) => {
   res.send('Backend server is up and running!')
 })
 
+// Central error handler
+app.use((error, req, res, next) => {
+  console.error(error);
 
-
+  res.status(500).json({
+    success: false,
+    message: "Internal server error",
+  });
+});
 
 app.listen(port, () => {
  console.log(`Example app listening at http://localhost:${port}`)

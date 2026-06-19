@@ -4,7 +4,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import './App.css'
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
         <Routes>
@@ -14,4 +14,3 @@ function App() {
     </BrowserRouter>
   )
 }
-export default App
