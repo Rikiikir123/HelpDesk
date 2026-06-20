@@ -1,8 +1,15 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './ClientSidebar.css';
 
 export default function ClientSidebar() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    navigate('/login');
+  };
+
   return (
     <aside className="client-sidebar">
       <nav className="sidebar-nav">
@@ -16,11 +23,9 @@ export default function ClientSidebar() {
           <span className="sidebar-icon">👤</span> Profile
         </Link>
         
-        <div className="sidebar-spacer"></div>
-        
-        <Link to="/logout" className="sidebar-link">
+        <button type="button" className="sidebar-link" onClick={handleLogout}>
           <span className="sidebar-icon">🚪</span> Logout
-        </Link>
+        </button>
       </nav>
     </aside>
   );

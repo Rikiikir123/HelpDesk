@@ -8,7 +8,7 @@ import empty_state from '../assets/empty.jpg';
 export default function ClientDashboard() {
   return (
     <div className="client-dashboard-wrapper">
-      <Navbar/>
+      <Navbar home="/dashboard" />
 
       <div className="client-dashboard-body">
         <ClientSidebar/>

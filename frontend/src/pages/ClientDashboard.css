@@ -1,5 +1,5 @@
 .client-dashboard-wrapper {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
@@ -8,7 +8,6 @@
 .client-dashboard-body {
   display: flex;
   flex: 1;
-  overflow: hidden;
 }
 
 .client-dashboard-main {
