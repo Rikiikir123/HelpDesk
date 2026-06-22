@@ -1,0 +1,59 @@
+.ticket-card {
+  cursor: pointer;
+}
+
+.ticket-card:hover .ticket-card-inner {
+  background-color: #f9fafb;
+  border-radius: 8px;
+}
+
+.ticket-card-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  transition: background-color 0.15s;
+}
+
+.ticket-card-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.ticket-card-info {
+  flex: 1;
+}
+
+.ticket-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 0.3rem 0;
+}
+
+.ticket-card-meta {
+  font-size: 0.82rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.ticket-card-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ticket-card-updated {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.ticket-card-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 0;
+}

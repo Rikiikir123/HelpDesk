@@ -12,6 +12,30 @@ router.get('/categories', async (req, res, next) => {
   }
 });
 
+//get all tickets for a user
+router.get('/', async (req, res, next) => {
+  try {
+    const { user_id } = req.query;
+    if (!user_id) {
+      return res.status(400).json({ success: false, message: 'user_id is required' });
+    }
+
+    const [rows] = await db.query(
+      `SELECT t.id, t.title, t.description, t.status, t.meeting_requested, t.updated_at, t.created_at,
+              c.name AS category_name
+       FROM ticket t
+       LEFT JOIN category c ON t.category_id = c.id
+       WHERE t.user_id = ?
+       ORDER BY t.created_at DESC`,
+      [user_id]
+    );
+
+    res.json(rows);
+  } catch (error) {
+    next(error);
+  }
+});
+
 //create a new ticket
 router.post('/', async (req, res, next) => {
   try {

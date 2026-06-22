@@ -5,6 +5,7 @@ import Register from './pages/Register'
 import ClientDashboard from './pages/ClientDashboard'
 import CreateTicket from './pages/CreateTicket'
 import Profile from './pages/Profile'
+import TicketDetail from './pages/TicketDetail'
 import ProtectedRoute from './components/ProtectedRoute'
 import './App.css'
 
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/dashboard" element={<ProtectedRoute><ClientDashboard /></ProtectedRoute>} />
           <Route path="/create-ticket" element={<ProtectedRoute><CreateTicket /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/ticket/:id" element={<ProtectedRoute><TicketDetail /></ProtectedRoute>} />
         </Routes>
     </BrowserRouter>
   )

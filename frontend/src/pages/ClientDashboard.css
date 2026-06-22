@@ -1,5 +1,5 @@
 .client-dashboard-wrapper {
-  height: auto;
+  height: 130vh;
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
@@ -26,17 +26,13 @@
   text-align: left;
 }
 
-.client-empty-state-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: 10%; 
+.client-no-tickets {
+  color: #6b7280;
+  font-size: 1rem;
+  margin-top: 1rem;
 }
 
-.client-empty-state-img {
-  max-width: 600px;
-  width: 100%;
-  height: auto;
-  padding-left: 25%;
+.client-ticket-list {
+  display: flex;
+  flex-direction: column;
 }
