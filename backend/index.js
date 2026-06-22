@@ -3,12 +3,14 @@ const cors = require('cors')
 const app = express()
 const port = 30177
 const authRoutes = require('./routes/auth')
+const ticketRoutes = require('./routes/tickets.routes')
 require('dotenv').config()
 
 
 app.use(cors())
 app.use(express.json()) 
 app.use('/api/auth', authRoutes)
+app.use('/api/tickets', ticketRoutes)
 
 
 

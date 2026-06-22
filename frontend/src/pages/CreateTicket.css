@@ -1,0 +1,290 @@
+.ct-main {
+  flex: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+}
+
+.ct-page-title {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  color: #000000;
+  margin: 0 0 2rem 0;
+}
+
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.ct-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.ct-field input,
+.ct-field textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.ct-field input:focus,
+.ct-field textarea:focus {
+  border-color: #2013f9;
+}
+
+.ct-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.ct-hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.ct-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.ct-pill {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+  color: #000000;
+}
+
+.ct-pill:hover {
+  border-color: #c4b5fd;
+}
+
+.ct-pill-active {
+  background-color: #c4b5fd;
+  border-color: #c4b5fd;
+  font-weight: 600;
+  color: #000000;
+}
+
+.ct-attachments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.ct-attachments-left h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 0.5rem 0;
+}
+
+.ct-attachments-left p {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.ct-upload-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #f9fafb;
+}
+
+.ct-upload-icon {
+  width: 48px;
+  height: 48px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.ct-upload-card strong {
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.ct-upload-card p {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0.25rem 0 0.5rem 0;
+}
+
+.ct-upload-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ct-upload-tags span {
+  font-size: 0.75rem;
+  background: #e5e7eb;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: #374151;
+}
+
+.ct-actions {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.ct-actions h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 0.4rem 0;
+}
+
+.ct-actions > p {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem 0;
+}
+
+.ct-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.ct-meeting label,
+.ct-contact label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.ct-toggle {
+  display: flex;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.ct-toggle-btn {
+  padding: 0.6rem 1.25rem;
+  background: #f3f4f6;
+  border: none;
+  border-right: 1px solid #e5e7eb;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #111827;
+  transition: background 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ct-toggle-btn:last-child {
+  border-right: none;
+}
+
+.ct-toggle-active {
+  background: #c4b5fd;
+  font-weight: 600;
+}
+
+.ct-contact input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.ct-contact input:focus {
+  border-color: #2013f9;
+}
+
+.ct-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ct-cancel-btn {
+  padding: 0.75rem 2.5rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  color: #111827;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s;
+}
+
+.ct-cancel-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.ct-submit-btn {
+  padding: 0.75rem 2.5rem;
+  background: #2013f9;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.2s;
+}
+
+.ct-submit-btn:hover {
+  background-color: #170ec4;
+}
