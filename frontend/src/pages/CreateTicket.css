@@ -162,6 +162,52 @@
   color: #374151;
 }
 
+.ct-upload-card {
+  cursor: pointer;
+}
+
+.ct-upload-card:hover {
+  border-color: #c4b5fd;
+}
+
+.ct-file-list {
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ct-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+.ct-file-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 1;
+}
+
+.ct-file-remove:hover {
+  color: #ef4444;
+}
+
 .ct-actions {
   text-align: center;
   padding-top: 1.5rem;

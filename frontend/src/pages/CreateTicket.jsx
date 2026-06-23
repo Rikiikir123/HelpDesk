@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import ClientSidebar from '../components/ClientSidebar';
@@ -7,6 +7,7 @@ import './CreateTicket.css';
 
 export default function CreateTicket() {
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -14,6 +15,7 @@ export default function CreateTicket() {
   const [meetingRequested, setMeetingRequested] = useState(false);
   const [contactPreference, setContactPreference] = useState('');
   const [categories, setCategories] = useState([]);
+  const [selectedFiles, setSelectedFiles] = useState([]);
 
   useEffect(() => {
     fetch('http://88.200.63.148:30177/api/tickets/categories')
@@ -52,6 +54,18 @@ export default function CreateTicket() {
       const data = await response.json();
 
       if (response.ok) {
+        const ticketId = data.ticketId;
+
+        for (const file of selectedFiles) {
+          const formData = new FormData();
+          formData.append('file', file);
+          formData.append('user_id', user.id);
+          await fetch(`http://88.200.63.148:30177/api/tickets/${ticketId}/attachments`, {
+            method: 'POST',
+            body: formData,
+          });
+        }
+
         alert('Ticket created successfully');
         navigate('/dashboard');
       } else {
@@ -130,7 +144,15 @@ export default function CreateTicket() {
                 <h2>Attachments</h2>
                 <p>Drag & drop files here, or select files from your device.</p>
               </div>
-              <div className="ct-upload-card">
+              <div
+                className="ct-upload-card"
+                onClick={() => fileInputRef.current.click()}
+                onDragOver={e => e.preventDefault()}
+                onDrop={e => {
+                  e.preventDefault();
+                  setSelectedFiles(prev => [...prev, ...Array.from(e.dataTransfer.files)]);
+                }}
+              >
                 <div className="ct-upload-icon" />
                 <div>
                   <strong>File upload area (drag & drop)</strong>
@@ -141,6 +163,30 @@ export default function CreateTicket() {
                   </div>
                 </div>
               </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                accept=".mp4,.zip,.pdf,.png,.jpg,.jpeg"
+                style={{ display: 'none' }}
+                onChange={e => setSelectedFiles(prev => [...prev, ...Array.from(e.target.files)])}
+              />
+              {selectedFiles.length > 0 && (
+                <ul className="ct-file-list">
+                  {selectedFiles.map((f, i) => (
+                    <li key={i} className="ct-file-item">
+                      <span>{f.name}</span>
+                      <button
+                        type="button"
+                        className="ct-file-remove"
+                        onClick={() => setSelectedFiles(prev => prev.filter((_, idx) => idx !== i))}
+                      >
+                        ✕
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <div className="ct-actions">
