@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import ClientSidebar from '../components/ClientSidebar';
+import ITStaffSidebar from '../components/ITStaffSidebar';
 import CommentBubble from '../components/CommentBubble';
 import './ClientDashboard.css';
 import './TicketDetail.css';
@@ -92,11 +93,14 @@ export default function TicketDetail() {
   if (loading) return <div className="td-loading">Loading ticket...</div>;
   if (!ticket) return <div className="td-loading">Ticket not found.</div>;
 
+  const isStaff = user.role === 'it_staff';
+  const homeLink = isStaff ? '/it-dashboard' : '/dashboard';
+
   return (
     <div className="client-dashboard-wrapper">
-      <Navbar home="/dashboard" />
+      <Navbar home={homeLink} />
       <div className="client-dashboard-body">
-        <ClientSidebar />
+        {isStaff ? <ITStaffSidebar /> : <ClientSidebar />}
         <main className="td-main">
 
           <div className="td-header">

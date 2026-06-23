@@ -26,7 +26,10 @@ export default function Login() {
 
       if (response.ok) {
         localStorage.setItem('user', JSON.stringify(data.user));
-        navigate('/dashboard');
+        const role = data.user.role;
+        if (role === 'it_staff') navigate('/it-dashboard');
+        else if (role === 'admin') navigate('/admin-dashboard');
+        else navigate('/dashboard');
       } else {
         alert(data.message || 'Login failed');
       }

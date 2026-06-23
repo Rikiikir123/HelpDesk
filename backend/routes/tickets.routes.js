@@ -13,23 +13,38 @@ router.get('/categories', async (req, res, next) => {
   }
 });
 
-//get all tickets for a user
+//get all tickets for a user (user_id) or all assigned to an IT staff (assigned_to)
 router.get('/', async (req, res, next) => {
   try {
-    const { user_id } = req.query;
-    if (!user_id) {
-      return res.status(400).json({ success: false, message: 'user_id is required' });
+    const { user_id, assigned_to } = req.query;
+
+    if (!user_id && !assigned_to) {
+      return res.status(400).json({ success: false, message: 'user_id or assigned_to is required' });
     }
 
-    const [rows] = await db.query(
-      `SELECT t.id, t.title, t.description, t.status, t.meeting_requested, t.updated_at, t.created_at,
-              c.name AS category_name
-       FROM ticket t
-       LEFT JOIN category c ON t.category_id = c.id
-       WHERE t.user_id = ?
-       ORDER BY t.created_at DESC`,
-      [user_id]
-    );
+    let rows;
+    if (assigned_to) {
+      [rows] = await db.query(
+        `SELECT t.id, t.title, t.description, t.status, t.meeting_requested, t.updated_at, t.created_at,
+                c.name AS category_name, u.name AS client_name
+         FROM ticket t
+         LEFT JOIN category c ON t.category_id = c.id
+         LEFT JOIN user u ON t.user_id = u.id
+         WHERE t.assigned_to = ?
+         ORDER BY t.created_at DESC`,
+        [assigned_to]
+      );
+    } else {
+      [rows] = await db.query(
+        `SELECT t.id, t.title, t.description, t.status, t.meeting_requested, t.updated_at, t.created_at,
+                c.name AS category_name
+         FROM ticket t
+         LEFT JOIN category c ON t.category_id = c.id
+         WHERE t.user_id = ?
+         ORDER BY t.created_at DESC`,
+        [user_id]
+      );
+    }
 
     res.json(rows);
   } catch (error) {
@@ -37,7 +52,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-//create a new ticket
+//create a new ticket (auto assigns it to a random IT staff)
 router.post('/', async (req, res, next) => {
   try {
     const { title, description, category_id, meeting_requested, user_id } = req.body;
@@ -46,9 +61,12 @@ router.post('/', async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
     }
 
+    const [staffRows] = await db.query("SELECT id FROM user WHERE role = 'it_staff' ORDER BY RAND() LIMIT 1");
+    const assigned_to = staffRows.length > 0 ? staffRows[0].id : null;
+
     const [result] = await db.query(
-      'INSERT INTO ticket (title, description, category_id, user_id, meeting_requested, status) VALUES (?, ?, ?, ?, ?, ?)',
-      [title, description, category_id, user_id, meeting_requested ? 1 : 0, 'open']
+      'INSERT INTO ticket (title, description, category_id, user_id, assigned_to, meeting_requested, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [title, description, category_id, user_id, assigned_to, meeting_requested ? 1 : 0, 'open']
     );
 
     res.status(201).json({ success: true, message: 'Ticket created', ticketId: result.insertId });

@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './TicketCard.css';
 
-export default function TicketCard({ ticket }) {
+export default function TicketCard({ ticket, extraInfo }) {
   const navigate = useNavigate();
 
   const formattedDate = ticket.updated_at
@@ -16,6 +16,7 @@ export default function TicketCard({ ticket }) {
         <div className="ticket-card-info">
           <p className="ticket-card-title">#{ticket.id} — {ticket.title}</p>
           <p className="ticket-card-meta">
+            {extraInfo && <span>{extraInfo} &bull; </span>}
             Category: {ticket.category_name || 'N/A'} &bull; Status: {ticket.status}
           </p>
         </div>
