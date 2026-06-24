@@ -24,15 +24,19 @@ router.get('/', async (req, res, next) => {
 
     let rows;
     if (assigned_to) {
+      const statusFilter = req.query.status ? 'AND t.status = ?' : '';
+      const params = req.query.status ? [assigned_to, req.query.status] : [assigned_to];
       [rows] = await db.query(
         `SELECT t.id, t.title, t.description, t.status, t.meeting_requested, t.updated_at, t.created_at,
-                c.name AS category_name, u.name AS client_name
+                c.name AS category_name, u.name AS client_name,
+                r.stars AS rating_stars, r.comment AS rating_comment
          FROM ticket t
          LEFT JOIN category c ON t.category_id = c.id
          LEFT JOIN user u ON t.user_id = u.id
-         WHERE t.assigned_to = ?
+         LEFT JOIN rating r ON r.ticket_id = t.id
+         WHERE t.assigned_to = ? ${statusFilter}
          ORDER BY t.created_at DESC`,
-        [assigned_to]
+        params
       );
     } else {
       [rows] = await db.query(
@@ -79,10 +83,12 @@ router.post('/', async (req, res, next) => {
 router.get('/:id', async (req, res, next) => {
   try {
     const [tickets] = await db.query(
-      `SELECT t.*, c.name AS category_name, u.name AS user_name
+      `SELECT t.*, c.name AS category_name, u.name AS user_name,
+              r.stars AS rating_stars, r.comment AS rating_comment
        FROM ticket t
        LEFT JOIN category c ON t.category_id = c.id
        LEFT JOIN user u ON t.user_id = u.id
+       LEFT JOIN rating r ON r.ticket_id = t.id
        WHERE t.id = ?`,
       [req.params.id]
     );
@@ -162,6 +168,26 @@ router.post('/:id/attachments', upload.single('file'), async (req, res, next) =>
         mime_type: file.mimetype,
       }
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+//submit a rating for a ticket
+router.post('/:id/rating', async (req, res, next) => {
+  try {
+    const { user_id, stars, comment } = req.body;
+
+    if (!user_id || !stars) {
+      return res.status(400).json({ message: 'user_id and stars are required' });
+    }
+
+    await db.query(
+      'INSERT INTO rating (ticket_id, user_id, stars, comment) VALUES (?, ?, ?, ?)',
+      [req.params.id, user_id, stars, comment || null]
+    );
+
+    res.status(201).json({ message: 'Rating submitted' });
   } catch (error) {
     next(error);
   }

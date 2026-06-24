@@ -19,6 +19,10 @@ export default function TicketDetail() {
   const [newComment, setNewComment] = useState('');
   const [replyFile, setReplyFile] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [ratingStars, setRatingStars] = useState(0);
+  const [ratingHover, setRatingHover] = useState(0);
+  const [ratingComment, setRatingComment] = useState('');
+  const [ratingSubmitted, setRatingSubmitted] = useState(false);
 
   useEffect(() => {
     fetchTicket();
@@ -31,6 +35,11 @@ export default function TicketDetail() {
       setTicket(data.ticket);
       setComments(data.comments || []);
       setAttachments(data.attachments || []);
+      if (data.ticket?.rating_stars) {
+        setRatingStars(data.ticket.rating_stars);
+        setRatingComment(data.ticket.rating_comment || '');
+        setRatingSubmitted(true);
+      }
     } catch (err) {
       console.error('Failed to fetch ticket:', err);
     } finally {
@@ -87,6 +96,20 @@ export default function TicketDetail() {
       }
     } catch (err) {
       console.error('Failed to close ticket:', err);
+    }
+  };
+
+  const handleSubmitRating = async () => {
+    if (!ratingStars) return;
+    try {
+      const res = await fetch(`http://88.200.63.148:30177/api/tickets/${id}/rating`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: user.id, stars: ratingStars, comment: ratingComment }),
+      });
+      if (res.ok) setRatingSubmitted(true);
+    } catch (err) {
+      console.error('Failed to submit rating:', err);
     }
   };
 
@@ -206,6 +229,50 @@ export default function TicketDetail() {
               {ticket.status === 'closed' ? 'Ticket Closed' : 'Mark Ticket As Closed'}
             </button>
           </div>
+
+          {!isStaff && ticket.status === 'closed' && (
+            <div className="td-rating-section">
+              <h2 className="td-section-title">Rate Your Experience</h2>
+              {ratingSubmitted ? (
+                <div className="td-rating-done">
+                  <div className="td-stars-display">
+                    {[1,2,3,4,5].map(s => (
+                      <span key={s} className={`td-star ${s <= ratingStars ? 'td-star-filled' : ''}`}>★</span>
+                    ))}
+                  </div>
+                  {ratingComment && <p className="td-rating-comment-display">"{ratingComment}"</p>}
+                  <p className="td-rating-thanks">Thank you for your feedback!</p>
+                </div>
+              ) : (
+                <div className="td-rating-form">
+                  <div className="td-stars-input">
+                    {[1,2,3,4,5].map(s => (
+                      <span
+                        key={s}
+                        className={`td-star ${s <= (ratingHover || ratingStars) ? 'td-star-filled' : ''}`}
+                        onMouseEnter={() => setRatingHover(s)}
+                        onMouseLeave={() => setRatingHover(0)}
+                        onClick={() => setRatingStars(s)}
+                      >★</span>
+                    ))}
+                  </div>
+                  <textarea
+                    className="td-rating-comment"
+                    placeholder="Leave an optional comment about your experience..."
+                    value={ratingComment}
+                    onChange={e => setRatingComment(e.target.value)}
+                  />
+                  <button
+                    className="td-send-btn"
+                    onClick={handleSubmitRating}
+                    disabled={!ratingStars}
+                  >
+                    Submit Rating
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
         </main>
       </div>

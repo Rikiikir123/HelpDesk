@@ -104,7 +104,6 @@ export default function ITStaffDashboard() {
             </div>
             <div className="it-filter-buttons">
               <button className="it-reset-btn" onClick={handleReset}>Reset Filters</button>
-              <button className="it-apply-btn" onClick={() => {}}>Apply Filters</button>
             </div>
           </div>
 

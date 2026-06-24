@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import logo_small from '../assets/logo_small.svg'; 
 
 
-export default function Navbar({ home = '/' }) {
+export default function Navbar({ home = '/login' }) {
   return (
     <nav className="login-nav">
       <Link to={home} className="nav-logo-wrap">

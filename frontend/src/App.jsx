@@ -7,6 +7,8 @@ import CreateTicket from './pages/CreateTicket'
 import Profile from './pages/Profile'
 import TicketDetail from './pages/TicketDetail'
 import ITStaffDashboard from './pages/ITStaffDashboard'
+import ITStaffResolved from './pages/ITStaffResolved'
+import Support from './pages/Support'
 import ProtectedRoute from './components/ProtectedRoute'
 import './App.css'
 
@@ -21,6 +23,8 @@ export default function App() {
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/ticket/:id" element={<ProtectedRoute><TicketDetail /></ProtectedRoute>} />
           <Route path="/it-dashboard" element={<ProtectedRoute role="it_staff"><ITStaffDashboard /></ProtectedRoute>} />
+          <Route path="/it-resolved" element={<ProtectedRoute role="it_staff"><ITStaffResolved /></ProtectedRoute>} />
+          <Route path="/support" element={<Support />} />
         </Routes>
     </BrowserRouter>
   )
