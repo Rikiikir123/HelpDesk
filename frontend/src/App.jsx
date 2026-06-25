@@ -9,6 +9,9 @@ import TicketDetail from './pages/TicketDetail'
 import ITStaffDashboard from './pages/ITStaffDashboard'
 import ITStaffResolved from './pages/ITStaffResolved'
 import Support from './pages/Support'
+import AdminDashboard from './pages/AdminDashboard'
+import AdminUsers from './pages/AdminUsers'
+import AdminTickets from './pages/AdminTickets'
 import ProtectedRoute from './components/ProtectedRoute'
 import './App.css'
 
@@ -25,6 +28,9 @@ export default function App() {
           <Route path="/it-dashboard" element={<ProtectedRoute role="it_staff"><ITStaffDashboard /></ProtectedRoute>} />
           <Route path="/it-resolved" element={<ProtectedRoute role="it_staff"><ITStaffResolved /></ProtectedRoute>} />
           <Route path="/support" element={<Support />} />
+          <Route path="/admin-dashboard" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/admin-users" element={<ProtectedRoute role="admin"><AdminUsers /></ProtectedRoute>} />
+          <Route path="/admin-tickets" element={<ProtectedRoute role="admin"><AdminTickets /></ProtectedRoute>} />
         </Routes>
     </BrowserRouter>
   )

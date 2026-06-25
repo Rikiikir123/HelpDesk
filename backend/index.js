@@ -5,6 +5,7 @@ const app = express()
 const port = 30177
 const authRoutes = require('./routes/auth')
 const ticketRoutes = require('./routes/tickets.routes')
+const adminRoutes = require('./routes/admin.routes')
 require('dotenv').config()
 
 
@@ -13,6 +14,7 @@ app.use(express.json())
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 app.use('/api/auth', authRoutes)
 app.use('/api/tickets', ticketRoutes)
+app.use('/api/admin', adminRoutes)
 
 
 
