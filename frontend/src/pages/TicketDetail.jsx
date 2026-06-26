@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import ClientSidebar from '../components/ClientSidebar';
 import ITStaffSidebar from '../components/ITStaffSidebar';
+import AdminSidebar from '../components/AdminSidebar';
 import CommentBubble from '../components/CommentBubble';
 import './ClientDashboard.css';
 import './TicketDetail.css';
@@ -117,13 +118,14 @@ export default function TicketDetail() {
   if (!ticket) return <div className="td-loading">Ticket not found.</div>;
 
   const isStaff = user.role === 'it_staff';
-  const homeLink = isStaff ? '/it-dashboard' : '/dashboard';
+  const isAdmin = user.role === 'admin';
+  const homeLink = isAdmin ? '/admin-dashboard' : isStaff ? '/it-dashboard' : '/dashboard';
 
   return (
     <div className="client-dashboard-wrapper">
       <Navbar home={homeLink} />
       <div className="client-dashboard-body">
-        {isStaff ? <ITStaffSidebar /> : <ClientSidebar />}
+        {isAdmin ? <AdminSidebar /> : isStaff ? <ITStaffSidebar /> : <ClientSidebar />}
         <main className="td-main">
 
           <div className="td-header">
