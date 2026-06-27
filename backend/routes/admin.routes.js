@@ -44,18 +44,43 @@ router.put('/users/:id/role', async (req, res, next) => {
   }
 });
 
+//get all IT staff users (for assignment dropdown)
+router.get('/staff', async (req, res, next) => {
+  try {
+    const [rows] = await db.query(
+      "SELECT id, name FROM user WHERE role = 'it_staff' ORDER BY name ASC"
+    );
+    res.json(rows);
+  } catch (error) {
+    next(error);
+  }
+});
+
 //get all tickets (admin view)
 router.get('/tickets', async (req, res, next) => {
   try {
     const [rows] = await db.query(
-      `SELECT t.id, t.title, t.status, t.created_at, t.updated_at,
-              c.name AS category_name, u.name AS user_name
+      `SELECT t.id, t.title, t.status, t.created_at, t.updated_at, t.assigned_to,
+              c.name AS category_name, u.name AS user_name,
+              s.name AS assigned_staff_name
        FROM ticket t
        LEFT JOIN category c ON t.category_id = c.id
        LEFT JOIN user u ON t.user_id = u.id
+       LEFT JOIN user s ON t.assigned_to = s.id
        ORDER BY t.created_at DESC`
     );
     res.json(rows);
+  } catch (error) {
+    next(error);
+  }
+});
+
+//reassign a ticket to a different IT staff member
+router.put('/tickets/:id/assign', async (req, res, next) => {
+  try {
+    const { assigned_to } = req.body;
+    await db.query('UPDATE ticket SET assigned_to = ? WHERE id = ?', [assigned_to, req.params.id]);
+    res.json({ message: 'Ticket reassigned' });
   } catch (error) {
     next(error);
   }

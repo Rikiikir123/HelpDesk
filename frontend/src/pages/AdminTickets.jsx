@@ -7,6 +7,7 @@ import './AdminTickets.css';
 
 export default function AdminTickets() {
   const [tickets, setTickets] = useState([]);
+  const [staff, setStaff] = useState([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [sortBy, setSortBy] = useState('newest');
@@ -16,7 +17,32 @@ export default function AdminTickets() {
       .then(res => res.json())
       .then(data => setTickets(Array.isArray(data) ? data : []))
       .catch(err => console.error('Failed to fetch tickets:', err));
+
+    fetch('http://88.200.63.148:30177/api/admin/staff')
+      .then(res => res.json())
+      .then(data => setStaff(Array.isArray(data) ? data : []))
+      .catch(err => console.error('Failed to fetch staff:', err));
   }, []);
+
+  const handleReassign = async (ticketId, newStaffId) => {
+    try {
+      const res = await fetch(`http://88.200.63.148:30177/api/admin/tickets/${ticketId}/assign`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ assigned_to: newStaffId }),
+      });
+      if (res.ok) {
+        const assignedMember = staff.find(s => s.id === parseInt(newStaffId));
+        setTickets(prev => prev.map(t =>
+          t.id === ticketId
+            ? { ...t, assigned_to: parseInt(newStaffId), assigned_staff_name: assignedMember?.name || '—' }
+            : t
+        ));
+      }
+    } catch (err) {
+      console.error('Failed to reassign ticket:', err);
+    }
+  };
 
   const filtered = tickets
     .filter(t => {
@@ -73,13 +99,19 @@ export default function AdminTickets() {
                   <th>Title</th>
                   <th>Client</th>
                   <th>Category</th>
+                  <th>Assigned Staff</th>
                   <th>Status</th>
                   <th>Created</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map(t => (
-                  <AdminTicketRow key={t.id} ticket={t} />
+                  <AdminTicketRow
+                    key={t.id}
+                    ticket={t}
+                    staff={staff}
+                    onReassign={handleReassign}
+                  />
                 ))}
               </tbody>
             </table>

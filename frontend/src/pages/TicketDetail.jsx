@@ -232,7 +232,21 @@ export default function TicketDetail() {
             </button>
           </div>
 
-          {!isStaff && ticket.status === 'closed' && (
+          {isAdmin && ticket.rating_stars && (
+            <div className="td-rating-section">
+              <h2 className="td-section-title">Client Rating</h2>
+              <div className="td-rating-done">
+                <div className="td-stars-display">
+                  {[1,2,3,4,5].map(s => (
+                    <span key={s} className={`td-star ${s <= ticket.rating_stars ? 'td-star-filled' : ''}`}>★</span>
+                  ))}
+                </div>
+                {ticket.rating_comment && <p className="td-rating-comment-display">"{ticket.rating_comment}"</p>}
+              </div>
+            </div>
+          )}
+
+          {!isStaff && !isAdmin && ticket.status === 'closed' && (
             <div className="td-rating-section">
               <h2 className="td-section-title">Rate Your Experience</h2>
               {ratingSubmitted ? (
