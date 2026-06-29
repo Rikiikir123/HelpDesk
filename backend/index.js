@@ -9,17 +9,19 @@ const adminRoutes = require('./routes/admin.routes')
 require('dotenv').config()
 
 
+const reactBuildPath = path.join(__dirname, '../frontend/dist');
+
 app.use(cors())
-app.use(express.json()) 
+app.use(express.json())
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 app.use('/api/auth', authRoutes)
 app.use('/api/tickets', ticketRoutes)
 app.use('/api/admin', adminRoutes)
 
+app.use(express.static(reactBuildPath))
 
-
-app.get('/', (req, res) => {
-  res.send('Backend server is up and running!')
+app.get('/*splat', (req, res) => {
+  res.sendFile(path.join(reactBuildPath, 'index.html'));
 })
 
 // Central error handler

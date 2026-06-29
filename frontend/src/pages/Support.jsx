@@ -19,7 +19,7 @@ export default function Support() {
           <span className="support-emoji">🌴</span>
           <h1 className="support-title">Support Unavailable</h1>
           <p className="support-body">
-            We regret to inform you that our entire support department has relocated — temporarily — to a beachside resort in Cancún, Mexico, where they are conducting critical "stress-recovery research" and are unreachable by phone, email, or carrier pigeon.
+            We regret to inform you that our entire support department has relocated to a beachside resort in Cancún, Mexico, where they are conducting critical "stress-recovery research" and are unreachable by phone, email, or carrier pigeon.
           </p>
           <p className="support-body">
             They assure us they will return fully recharged and ready to help. Eventually.
