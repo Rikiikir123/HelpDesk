@@ -42,6 +42,7 @@ router.post('/login', async (req, res) => {
   res.json({ message: 'Login successful', user });
 });
 
+//update profile
 router.put('/profile', async (req, res) => {
   const { id, name, email, password } = req.body;
 
