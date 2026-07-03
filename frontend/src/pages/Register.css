@@ -89,3 +89,21 @@
 .register-footer a:hover {
   color: #170ec4;
 }
+
+@media (max-width: 768px) {
+  .register-main {
+    margin-top: 0;
+    padding: 1.5rem 1rem 2rem;
+    justify-content: flex-start;
+  }
+
+  .register-large-logo {
+    height: clamp(180px, 40vw, 280px);
+  }
+}
+
+@media (max-width: 480px) {
+  .register-form {
+    max-width: 100%;
+  }
+}

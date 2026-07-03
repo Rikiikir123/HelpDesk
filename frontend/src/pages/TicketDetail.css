@@ -1,16 +1,19 @@
 .td-main {
   flex: 1;
-  padding: 2.5rem 3rem;
-  overflow-y: auto;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 3rem);
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .td-loading {
+  flex: 1;
+  min-height: 50vh;
   padding: 3rem;
   color: #6b7280;
   font-size: 1rem;
+  background-color: #ffffff;
 }
 
 /* Header */
@@ -371,4 +374,47 @@
   color: #6b7280;
   font-size: 0.9rem;
   margin: 0;
+}
+
+@media (max-width: 768px) {
+  .td-main {
+    padding: 1rem;
+    gap: 1.25rem;
+  }
+
+  .td-title {
+    font-size: 1.25rem;
+  }
+
+  .td-info-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .td-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .td-reply-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .td-send-btn,
+  .td-attach-btn,
+  .td-close-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .td-footer {
+    justify-content: stretch;
+  }
+
+  .td-attachment-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
 }

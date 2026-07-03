@@ -1,13 +1,3 @@
 body {
-  margin: 0;
-  padding: 0;
-  width: 100vw;
-  min-height: 100vh;
   overflow-x: hidden;
-}
-#root {
-  width: 100%;
-  max-width: 100%; /*fixes the screen so it scales with resolution */
-  margin: 0;
-  padding: 0;
 }

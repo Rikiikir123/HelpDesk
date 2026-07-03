@@ -15,6 +15,7 @@ import AdminTickets from './pages/AdminTickets'
 import ProtectedRoute from './components/ProtectedRoute'
 import { Navigate } from 'react-router-dom'
 import './App.css'
+import './styles/responsive.css'
 
 export default function App() {
   return (

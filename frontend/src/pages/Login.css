@@ -142,3 +142,26 @@
 .login-footer a:hover {
   color: #170ec4;
 }
+
+@media (max-width: 768px) {
+  .login-main {
+    margin-top: 0;
+    padding: 1.5rem 1rem 2rem;
+    justify-content: flex-start;
+  }
+
+  .login-large-logo {
+    height: clamp(180px, 40vw, 280px);
+    margin-bottom: -2rem;
+  }
+
+  .login-header {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-form {
+    max-width: 100%;
+  }
+}

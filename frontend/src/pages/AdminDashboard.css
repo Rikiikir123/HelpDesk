@@ -109,3 +109,18 @@
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
 }
+
+@media (max-width: 768px) {
+  .admin-stats-grid,
+  .admin-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stat-card {
+    padding: 1.25rem;
+  }
+
+  .admin-stat-value {
+    font-size: 1.5rem;
+  }
+}

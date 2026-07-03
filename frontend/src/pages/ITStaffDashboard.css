@@ -155,3 +155,41 @@
   color: #9ca3af;
   margin: 0;
 }
+
+@media (max-width: 768px) {
+  .it-filters {
+    padding: 1rem;
+  }
+
+  .it-filter-row {
+    flex-direction: column;
+  }
+
+  .it-filter-field {
+    min-width: 0;
+  }
+
+  .it-filter-buttons {
+    flex-direction: column;
+  }
+
+  .it-reset-btn,
+  .it-apply-btn {
+    width: 100%;
+  }
+
+  .resolved-card-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .resolved-card-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .resolved-rating-comment {
+    text-align: left;
+    max-width: 100%;
+  }
+}

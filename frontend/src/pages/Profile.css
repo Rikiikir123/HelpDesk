@@ -1,17 +1,19 @@
 .profile-main {
   flex: 1;
-  padding: 3rem;
-  overflow-y: auto;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 3rem);
 }
 
 .profile-content {
   display: flex;
-  gap: 5rem;
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 .profile-left {
-  flex: 0 0 380px;
+  flex: 1 1 280px;
+  max-width: 380px;
 }
 
 .profile-form {
@@ -67,4 +69,24 @@
 
 .profile-save-btn:hover {
   background-color: #170ec4;
+}
+
+@media (max-width: 768px) {
+  .profile-main {
+    padding: 1rem;
+  }
+
+  .profile-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .profile-left {
+    max-width: 100%;
+  }
+
+  .profile-save-btn {
+    margin-left: 0;
+    width: 100%;
+  }
 }

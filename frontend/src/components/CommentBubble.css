@@ -82,3 +82,23 @@
   background-color: #f3f4f6;
   border-top-left-radius: 2px;
 }
+
+@media (max-width: 768px) {
+  .bubble-wrapper {
+    max-width: 90%;
+  }
+
+  .bubble-message {
+    font-size: 0.875rem;
+  }
+
+  .bubble-meta {
+    gap: 0.35rem;
+  }
+
+  .bubble-name,
+  .bubble-role,
+  .bubble-date {
+    font-size: 0.75rem;
+  }
+}

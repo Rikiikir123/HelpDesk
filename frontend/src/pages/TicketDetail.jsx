@@ -114,8 +114,26 @@ export default function TicketDetail() {
     }
   };
 
-  if (loading) return <div className="td-loading">Loading ticket...</div>;
-  if (!ticket) return <div className="td-loading">Ticket not found.</div>;
+  if (loading) {
+    return (
+      <div className="client-dashboard-wrapper">
+        <Navbar home="/dashboard" />
+        <div className="client-dashboard-body">
+          <div className="td-loading">Loading ticket...</div>
+        </div>
+      </div>
+    );
+  }
+  if (!ticket) {
+    return (
+      <div className="client-dashboard-wrapper">
+        <Navbar home="/dashboard" />
+        <div className="client-dashboard-body">
+          <div className="td-loading">Ticket not found.</div>
+        </div>
+      </div>
+    );
+  }
 
   const isStaff = user.role === 'it_staff';
   const isAdmin = user.role === 'admin';

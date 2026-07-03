@@ -64,3 +64,15 @@
   background: #f3f4f6;
   color: #6b7280;
 }
+
+@media (max-width: 768px) {
+  .admin-ticket-filters {
+    flex-direction: column;
+  }
+
+  .admin-ticket-search,
+  .admin-ticket-status-select {
+    width: 100%;
+    min-width: 0;
+  }
+}
