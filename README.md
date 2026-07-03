@@ -1,12 +1,12 @@
 # HelpDesk — IT Support Ticketing System
 
-A full-stack web application for managing IT support requests. Clients can open tickets and track conversations with IT staff; administrators oversee users, assignments, and system metrics. Built as a university project (SIS III) and deployed on faculty student servers.
-
-**Live application:** [http://88.200.63.148:30177](http://88.200.63.148:30177)
+A full-stack web application for managing IT support requests. Clients can open tickets and track conversations with IT staff; administrators oversee users, assignments, and system metrics. Built as a university project (SIS III) at the University of Primorska (FAMNIT).
 
 ---
 
 ## Demo Video
+
+The best way to see the application in action is the recorded walkthrough:
 
 [![HelpDesk Demo](https://img.youtube.com/vi/MfF-HLhQD08/maxresdefault.jpg)](https://youtu.be/MfF-HLhQD08)
 
@@ -30,7 +30,6 @@ The application serves three distinct user roles — **Client**, **IT Staff**, a
 | **Backend** | Node.js, Express 5 |
 | **Database** | MySQL (mysql2 connection pool) |
 | **File uploads** | Multer (disk storage) |
-| **Deployment** | Student server, PM2 process manager |
 | **Styling** | Custom CSS, responsive layout |
 
 ---
@@ -68,34 +67,58 @@ The application serves three distinct user roles — **Client**, **IT Staff**, a
 
 ---
 
-## How to Try It
+## Running Locally
 
-This project is designed and deployed on **faculty student servers** with a **shared MySQL database** on that infrastructure. That is the intended way to evaluate it.
+The application requires a **MySQL database** with the project schema. Create a `backend/.env` file with your connection details:
 
-### Option 1 — Use the live deployment (recommended)
+```env
+DB_HOST=localhost
+DB_USER=your_user
+DB_PASS=your_password
+DB_DATABASE=your_database
+```
 
-1. Open [http://88.200.63.148:30177](http://88.200.63.148:30177)
-2. Register a new **client** account, or log in with credentials provided by the author
-3. Walk through the flows below
+### Install and start
 
-**Suggested test flow (Client):**
-1. Register → log in → redirected to client dashboard
-2. Create a ticket (pick a category, add description, optionally attach a file)
-3. Open the ticket → send a reply → verify comment appears on the right (your messages)
-4. Close the ticket → submit a star rating
+```bash
+# Backend
+cd backend
+npm install
+node index.js
 
-**Suggested test flow (IT Staff / Admin):**
-- Use accounts with `it_staff` or `admin` role (created in the database or promoted via admin panel)
-- IT staff: check assigned tickets on `/it-dashboard`, reply, close tickets
-- Admin: visit `/admin-dashboard`, manage users, reassign tickets on `/admin-tickets`
+# Frontend — development mode (separate terminal)
+cd frontend
+npm install
+npm run dev
+```
 
-### Option 2 — Watch the demo video
+### Production-style (single server)
 
-The [YouTube walkthrough](https://youtu.be/MfF-HLhQD08) demonstrates the main features and user flows without requiring server access.
+Build the frontend and let Express serve it:
 
-### Option 3 — Test the API with Postman
+```bash
+cd frontend
+npm install
+npm run build
 
-If the live site is reachable, you can test the REST API directly:
+cd ../backend
+npm install
+node index.js
+```
+
+The server listens on **port 30177** and serves both the REST API and the React build from `frontend/dist`.
+
+> **Note:** Frontend fetch calls currently use an absolute server URL. For local use, update them to `http://localhost:30177` (or use relative paths such as `/api/...`).
+
+### Database setup
+
+Import the project schema into your MySQL database before starting the app. You will also need at least one `it_staff` and optionally an `admin` user in the `user` table to exercise all roles (new registrations default to `client`).
+
+---
+
+## API Reference
+
+When running locally, endpoints are available at `http://localhost:30177`:
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -113,35 +136,7 @@ If the live site is reachable, you can test the REST API directly:
 | `GET` | `/api/admin/users` | All users |
 | `PUT` | `/api/admin/tickets/:id/assign` | Reassign ticket |
 
-### Running locally (advanced)
-
-Local setup requires your own MySQL instance with the project schema and a `backend/.env` file. The app is not configured for a portable/local database out of the box.
-
-```env
-DB_HOST=localhost
-DB_USER=your_user
-DB_PASS=your_password
-DB_DATABASE=your_database
-```
-
-```bash
-# Backend
-cd backend
-npm install
-node index.js
-
-# Frontend (separate terminal — development)
-cd frontend
-npm install
-npm run dev
-
-# Or build and serve from backend (production-style)
-cd frontend
-npm run build
-# Backend serves frontend/dist automatically on port 30177
-```
-
-> **Note:** Frontend API calls currently point to the deployed server URL. For fully local development, those fetch URLs would need to be changed to `http://localhost:30177`.
+These can also be exercised with Postman or a similar HTTP client against a locally running instance.
 
 ---
 
@@ -198,19 +193,6 @@ HelpDesk/
 ├── .gitignore
 └── README.md
 ```
-
----
-
-## Deployment
-
-The app runs on the student server via PM2:
-
-```bash
-cd frontend && npm run build
-pm2 restart helpdesk
-```
-
-The Express server listens on **port 30177** and serves both the API and the built React frontend from a single process.
 
 ---
 
